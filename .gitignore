@@ -1,0 +1,147 @@
+# ==========================================================================
+# ESP-IDF build output
+# ==========================================================================
+# Each example builds into its own build/ directory. A second board's build
+# goes in build-<board>/ alongside, with its sdkconfig inside it.
+build/
+build-*/
+
+# Generated per-target config. sdkconfig.defaults IS committed (it seeds these);
+# sdkconfig itself is machine/target-generated and should not be.
+sdkconfig
+sdkconfig.old
+
+# IDF Component Manager: downloaded dependencies and the resolved lock file.
+# Regenerated from each example's idf_component.yml.
+managed_components/
+dependencies.lock
+
+# ==========================================================================
+# Local reference material — NOT part of the deliverable
+# ==========================================================================
+# Third-party driver sources fetched purely for reference while porting
+# (e.g. the GPL-2.0 Linux kernel imx219.c / imx708.c and Espressif headers).
+# Kept locally to work from; deliberately not redistributed with this
+# Apache-2.0 repository. Remove this line if you intend to vendor them.
+/references/
+
+# Camera frames dumped by the snapshot example, if run from the repo tree.
+*.bmp
+*.raw
+# Recorded clips and the elementary streams they were muxed from.
+*.h264
+*.mp4
+
+# ==========================================================================
+# Editor / IDE
+# ==========================================================================
+# ESP-IDF's VS Code integration writes machine-specific absolute paths
+# (toolchain, OpenOCD, IDF_PATH) into .vscode — usually not worth committing.
+.vscode/
+.idea/
+*.swp
+*~
+/.vs/slnx.sqlite
+/.vs
+
+# ==========================================================================
+# OS cruft
+# ==========================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================================================
+# Stray compiled artifacts (safety net; real builds stay under build/)
+# ==========================================================================
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.out
+
+# ==========================================================================
+# Captured frames
+# ==========================================================================
+# tools/capture.py writes received images and logs into its --out directory.
+# These are debug artefacts, not deliverables.
+capture/
+/captures
+shot/
+clip*/
+c6log*/
+
+# A run that compares configurations names its --out after what it measured,
+# so the sweep/ and mode/ output is one directory per data point:
+# sweep_1920x1080/, mode2_640x480/ and so on. Anchored to the repo root, which
+# is where capture.py is run from - unlike "clip" or "c6log" these are ordinary
+# words, and an unanchored mode*/ would swallow any source directory that
+# happened to start with them.
+/sweep*/
+/mode*/
+
+# MODE_CONSOLE runs: modes picked by hand (--interactive) or from a script
+# (--keys), so the output directory is named after the session rather than
+# after one data point. manual* rather than manual, because a session that
+# re-runs the same modes to compare against an earlier one suffixes the name
+# (manual_fixed/).
+/console*/
+/manual*/
+
+# Debugging sessions: a build with an instrument compiled in (a poison fill, a
+# cache probe) and the before/after captures that show whether a fix took.
+# Named after what was being tested rather than after a resolution or a mode,
+# so the patterns above do not reach them. Anchored like the rest.
+/*_probe*/
+/fix_*/
+
+# tools/capture.py imports mp4.py, which leaves a bytecode cache next to it.
+__pycache__/
+
+# ==========================================================================
+# Secrets
+# ==========================================================================
+# examples/c6_wifi_sta reads the AP credentials from a header the user writes
+# from wifi_credentials.h.example. A PSK committed once stays in git history.
+wifi_credentials.h
+
+# `compote component pack` output. --dest-dir is resolved relative to
+# --project-dir, so this lands either at the repo root or inside the component
+# depending on how it was invoked.
+dist/
+
+# ESP-IDF generated files
+build/
+managed_components/
+sdkconfig.old
+
+# Temporary files
+*.bak
+*.bak.*
+*.before*
+*.log
+*.tmp
+*.swp
+
+# Compiled binaries
+*.elf
+*.map
+*.o
+*.a
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Editors
+.vscode/
+.idea/
+

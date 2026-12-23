@@ -1,0 +1,9 @@
+stage,ai_fps,camera_fps,pure_model_ms,inference_ms,preprocessing_ms,status
+Initial implementation,14.32,,,,12.20,Initial
+Headless optimized,22.93,30,39.64,41.49,9.24,Working
+Automatic runtime,23.03,30.01,39.49,41.38,9.25,Working
+128KiB memory experiment,22.83,30.01,39.76,41.74,9.22,Rejected
+Camera stopped synthetic inference,30.30,0,29.52,31.16,,Synthetic only
+Camera running synthetic inference,29.47,30,30.15,31.88,,Synthetic only
+CPU preprocessing optimized,23.72,30,38.29,40.19,8.22,Recommended
+Scheduling experiment,26.85,26.85,31.90,34.63,37.19,Unstable watchdog warnings
